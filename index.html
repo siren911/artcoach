@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나를 찾는 여행 - 포트폴리오</title>
+  
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'main-bg': '#0c0c0c',
+            'sub-bg': '#141414',
+            'light-bg': '#f5f0e8',
+            'point': '#e07a30',
+            'text-dark': '#ffffff',
+            'text-sub': '#a0a0a0',
+            'text-light': '#1a1a1a'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+            mono: ['"Inter"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: #0c0c0c;
+      color: #ffffff;
+      overflow-x: hidden;
+      letter-spacing: -0.02em;
+    }
+    
+    /* 스크롤바 숨김 */
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* 페이드인 애니메이션 */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98), transform 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-400 { transition-delay: 400ms; }
+    .delay-600 { transition-delay: 600ms; }
+    .delay-800 { transition-delay: 800ms; }
+    
+    /* 가로 스크롤 컨테이너 커서 */
+    .works-scroll-container { cursor: grab; }
+    .works-scroll-container:active { cursor: grabbing; }
+  </style>
+</head>
+<body class="selection:bg-point selection:text-white">
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <a href="#" class="text-[0.9rem] font-bold tracking-normal">나를 찾는 여행</a>
+      <nav class="hidden md:flex gap-8 text-sm font-medium text-text-sub">
+        <a href="#works" class="hover:text-point transition-colors">Works</a>
+        <a href="#about" class="hover:text-point transition-colors">About</a>
+        <a href="#skills" class="hover:text-point transition-colors">Skills</a>
+        <a href="#contact" class="hover:text-point transition-colors">Contact</a>
+      </nav>
+      <button id="mobile-menu-btn" class="md:hidden text-text-dark">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] bg-main-bg transition-transform duration-500 translate-x-full">
+    <div class="flex justify-end p-6">
+      <button id="mobile-close-btn" class="text-text-dark">
+        <i data-lucide="x" class="w-8 h-8"></i>
+      </button>
+    </div>
+    <nav class="flex flex-col items-center justify-center h-full gap-12 text-2xl font-bold">
+      <a href="#works" class="mobile-link hover:text-point transition-colors">Works</a>
+      <a href="#about" class="mobile-link hover:text-point transition-colors">About</a>
+      <a href="#skills" class="mobile-link hover:text-point transition-colors">Skills</a>
+      <a href="#contact" class="mobile-link hover:text-point transition-colors">Contact</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center px-6 md:px-16 overflow-hidden">
+      <canvas id="particle-canvas" class="absolute inset-0 pointer-events-none z-0"></canvas>
+      
+      <div class="relative z-10 max-w-7xl mx-auto w-full">
+        <p class="fade-in text-text-sub font-mono text-sm md:text-base mb-6 tracking-wide">Coaching story - based in seoul</p>
+        
+        <h1 class="text-[clamp(4rem,12vw,10rem)] font-extrabold leading-[1.1] tracking-tight mb-8">
+          <span class="fade-in delay-200 block text-point">나를</span>
+          <span class="fade-in delay-400 block">찾는 여행</span>
+        </h1>
+        
+        <p class="fade-in delay-600 text-xl md:text-2xl font-light mb-12 text-text-dark/80">코칭으로 세상을 움직입니다</p>
+        
+        <div class="fade-in delay-800">
+          <a href="#works" class="inline-flex items-center gap-2 px-8 py-4 border border-white/20 rounded-full hover:border-point hover:text-point transition-all duration-300 group text-sm tracking-wide">
+            Works 보기
+            <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works" class="py-32 bg-main-bg relative z-10">
+      <div class="max-w-7xl mx-auto px-6 mb-16 text-left">
+        <h2 class="fade-in text-4xl md:text-5xl font-bold tracking-tight">Works</h2>
+      </div>
+      
+      <div id="works-scroll" class="works-scroll-container flex overflow-x-auto hide-scrollbar px-6 md:px-12 pb-12 gap-4 md:gap-6 items-center">
+        <!-- Project 1 -->
+        <div class="fade-in min-w-[85vw] md:min-w-[700px] flex-shrink-0 group">
+          <div class="aspect-[2.35/1] bg-sub-bg relative overflow-hidden transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(224,122,48,0.15)] flex items-end border border-white/5 rounded-sm">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2000&auto=format&fit=crop" alt="Coaching Story" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/60 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+            <div class="absolute inset-0 bg-point/0 group-hover:bg-point/20 transition-colors duration-500 mix-blend-overlay"></div>
+            <div class="relative z-10 p-8 md:p-10 w-full transform transition-transform duration-500 group-hover:translate-y-[-8px]">
+              <p class="text-point text-sm md:text-base font-medium mb-2">나를 찾는 여행 Corporate</p>
+              <h3 class="text-3xl md:text-4xl font-bold text-white">Coaching Story</h3>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Film Hole SVG -->
+        <div class="flex-shrink-0 flex flex-col justify-center items-center px-4 md:px-8 text-white/20">
+          <svg width="24" height="240" viewBox="0 0 24 240" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="5" width="16" height="20" rx="4" />
+            <rect x="4" y="35" width="16" height="20" rx="4" />
+            <rect x="4" y="65" width="16" height="20" rx="4" />
+            <rect x="4" y="95" width="16" height="20" rx="4" />
+            <rect x="4" y="125" width="16" height="20" rx="4" />
+            <rect x="4" y="155" width="16" height="20" rx="4" />
+            <rect x="4" y="185" width="16" height="20" rx="4" />
+            <rect x="4" y="215" width="16" height="20" rx="4" />
+          </svg>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="fade-in delay-200 min-w-[85vw] md:min-w-[700px] flex-shrink-0 group">
+          <div class="aspect-[2.35/1] bg-sub-bg relative overflow-hidden transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(224,122,48,0.15)] flex items-end border border-white/5 rounded-sm">
+            <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2000&auto=format&fit=crop" alt="통합 예술 코칭" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/60 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+            <div class="absolute inset-0 bg-point/0 group-hover:bg-point/20 transition-colors duration-500 mix-blend-overlay"></div>
+            <div class="relative z-10 p-8 md:p-10 w-full transform transition-transform duration-500 group-hover:translate-y-[-8px]">
+              <p class="text-point text-sm md:text-base font-medium mb-2">Workshop</p>
+              <h3 class="text-3xl md:text-4xl font-bold text-white">통합 예술 코칭</h3>
+            </div>
+          </div>
+        </div>
+
+        <!-- Film Hole SVG -->
+        <div class="flex-shrink-0 flex flex-col justify-center items-center px-4 md:px-8 text-white/20">
+          <svg width="24" height="240" viewBox="0 0 24 240" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="5" width="16" height="20" rx="4" />
+            <rect x="4" y="35" width="16" height="20" rx="4" />
+            <rect x="4" y="65" width="16" height="20" rx="4" />
+            <rect x="4" y="95" width="16" height="20" rx="4" />
+            <rect x="4" y="125" width="16" height="20" rx="4" />
+            <rect x="4" y="155" width="16" height="20" rx="4" />
+            <rect x="4" y="185" width="16" height="20" rx="4" />
+            <rect x="4" y="215" width="16" height="20" rx="4" />
+          </svg>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="fade-in delay-400 min-w-[85vw] md:min-w-[700px] flex-shrink-0 group">
+          <div class="aspect-[2.35/1] bg-sub-bg relative overflow-hidden transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(224,122,48,0.15)] flex items-end border border-white/5 rounded-sm">
+            <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?q=80&w=2000&auto=format&fit=crop" alt="비즈니스 코칭" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerpolicy="no-referrer" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0c0c0c] via-[#0c0c0c]/60 to-transparent opacity-80 group-hover:opacity-60 transition-opacity duration-500"></div>
+            <div class="absolute inset-0 bg-point/0 group-hover:bg-point/20 transition-colors duration-500 mix-blend-overlay"></div>
+            <div class="relative z-10 p-8 md:p-10 w-full transform transition-transform duration-500 group-hover:translate-y-[-8px]">
+              <p class="text-point text-sm md:text-base font-medium mb-2">팀 코칭</p>
+              <h3 class="text-3xl md:text-4xl font-bold text-white">비즈니스 코칭</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-light-bg text-text-light relative z-10 overflow-hidden">
+      <div class="absolute -left-20 top-1/2 -translate-y-1/2 text-[15rem] md:text-[25rem] font-black opacity-5 leading-none select-none pointer-events-none">R</div>
+      
+      <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col md:flex-row gap-16 md:gap-24">
+        <div class="md:w-1/3">
+          <div class="fade-in">
+            <p class="text-point font-bold tracking-widest uppercase mb-6">About</p>
+            <h2 class="text-4xl md:text-5xl font-bold leading-tight tracking-tight">세상을 감동시키는,<br />사람을 움직이는</h2>
+          </div>
+        </div>
+        
+        <div class="md:w-2/3 flex flex-col justify-center">
+          <div class="fade-in delay-200">
+            <p class="text-lg md:text-xl leading-relaxed mb-12 font-medium text-text-light">
+              나를 찾는 여행에서는<br />
+              "사람의 가능성을 끝까지 믿고, 흔들리는 순간에도 스스로 답을 찾도록"<br />
+              단순한 활동이 아니라 통합예술 기반의 자기이해와 관계회복의 과정 입니다.
+            </p>
+          </div>
+          
+          <div class="fade-in delay-400">
+            <div class="space-y-6 border-l border-text-light/20 pl-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                <span class="font-mono font-bold text-point">2023</span>
+                <span class="text-text-sub">애니어그램 통합 교육 시작</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                <span class="font-mono font-bold text-point">2024</span>
+                <span class="text-text-sub">나를 찾는 여행 시작</span>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                <span class="font-mono font-bold text-point">2025</span>
+                <span class="text-text-sub">통합 예술 코칭 인증 교육 기관 등록</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 bg-sub-bg relative z-10">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="fade-in text-4xl md:text-5xl font-bold tracking-tight mb-16">Skills</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+          <div class="fade-in group">
+            <div class="h-full p-6 border border-white/10 bg-main-bg/50 transition-all duration-300 hover:border-point/50 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+              <div class="w-12 h-12 mb-6 text-point"><i data-lucide="user" class="w-full h-full" stroke-width="1.2"></i></div>
+              <h3 class="text-xl font-bold mb-2">애니어그램 코칭</h3>
+              <p class="text-sm text-point mb-4">Enneagram 교육</p>
+            </div>
+          </div>
+          <div class="fade-in delay-200 group">
+            <div class="h-full p-6 border border-white/10 bg-main-bg/50 transition-all duration-300 hover:border-point/50 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+              <div class="w-12 h-12 mb-6 text-point"><i data-lucide="palette" class="w-full h-full" stroke-width="1.2"></i></div>
+              <h3 class="text-xl font-bold mb-2">그림 코칭</h3>
+              <p class="text-sm text-point mb-4">명화 미술치료</p>
+              <p class="text-sm text-text-sub leading-relaxed">말로 다 표현되지 않는 마음을 '형태로 드러내는 과정'</p>
+            </div>
+          </div>
+          <div class="fade-in delay-400 group">
+            <div class="h-full p-6 border border-white/10 bg-main-bg/50 transition-all duration-300 hover:border-point/50 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+              <div class="w-12 h-12 mb-6 text-point"><i data-lucide="book-open" class="w-full h-full" stroke-width="1.2"></i></div>
+              <h3 class="text-xl font-bold mb-2">글코칭</h3>
+              <p class="text-sm text-point mb-4">시·문학</p>
+              <p class="text-sm text-text-sub leading-relaxed">흩어져 있던 감정을 '의미 있는 언어로 정리하는 과정'</p>
+            </div>
+          </div>
+          <div class="fade-in delay-600 group">
+            <div class="h-full p-6 border border-white/10 bg-main-bg/50 transition-all duration-300 hover:border-point/50 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+              <div class="w-12 h-12 mb-6 text-point"><i data-lucide="music" class="w-full h-full" stroke-width="1.2"></i></div>
+              <h3 class="text-xl font-bold mb-2">음악코칭</h3>
+              <p class="text-sm text-point mb-4">가요</p>
+              <p class="text-sm text-text-sub leading-relaxed">억눌린 감정을 안전하게 '느끼고 흘려보내는 과정'</p>
+            </div>
+          </div>
+          <div class="fade-in delay-800 group">
+            <div class="h-full p-6 border border-white/10 bg-main-bg/50 transition-all duration-300 hover:border-point/50 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+              <div class="w-12 h-12 mb-6 text-point"><i data-lucide="film" class="w-full h-full" stroke-width="1.2"></i></div>
+              <h3 class="text-xl font-bold mb-2">영화/스토리/역할극 코칭</h3>
+              <p class="text-sm text-text-sub leading-relaxed">타인의 이야기를 통해 결국 '나를 비춰보고 이해하는 과정'</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-40 bg-main-bg relative z-10 text-center px-6">
+      <h2 class="fade-in text-[clamp(3rem,8vw,7rem)] font-extrabold leading-none tracking-tighter mb-6">Let's Work<br />Together</h2>
+      <p class="fade-in delay-200 text-text-sub text-lg md:text-xl mb-16">코칭, 팀코칭 문의는 언제든지 환영합니다</p>
+      
+      <div class="fade-in delay-400 flex flex-col items-center gap-4 mb-20">
+        <a href="mailto:bijou0501@naver.com" class="text-point text-xl md:text-2xl font-medium relative group inline-block">
+          ( 임여진 코치 ) bijou0501@naver.com
+          <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-point transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="tel:010-8376-0152" class="text-point text-xl md:text-2xl font-medium relative group inline-block">
+          임여진코치 010-8376-0152
+          <span class="absolute -bottom-1 left-0 w-0 h-[1px] bg-point transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </div>
+      
+      <div class="fade-in delay-600 flex justify-center gap-8">
+        <a href="#" class="text-text-sub hover:text-point transition-colors"><i data-lucide="twitter" stroke-width="1.2" class="w-7 h-7"></i></a>
+        <a href="#" class="text-text-sub hover:text-point transition-colors"><i data-lucide="instagram" stroke-width="1.2" class="w-7 h-7"></i></a>
+        <a href="#" class="text-text-sub hover:text-point transition-colors"><i data-lucide="youtube" stroke-width="1.2" class="w-7 h-7"></i></a>
+        <a href="#" class="text-text-sub hover:text-point transition-colors"><i data-lucide="video" stroke-width="1.2" class="w-7 h-7"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-[#0a0a0a] relative z-10">
+    <div class="h-1 w-full bg-gradient-to-r from-transparent via-point to-transparent opacity-50"></div>
+    <div class="py-12 text-center text-text-sub text-sm">
+      <p>© 2026 나를 찾는 여행 , 임여진코치 010-8376-0152</p>
+    </div>
+  </footer>
+
+  <!-- Custom JavaScript -->
+  <script>
+    // 1. 아이콘 초기화
+    lucide.createIcons();
+
+    // 2. 네비게이션 바 스크롤 효과
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-main-bg/90', 'backdrop-blur-md', 'border-b', 'border-white/5');
+        navbar.classList.remove('bg-transparent', 'py-6');
+        navbar.classList.add('py-4');
+      } else {
+        navbar.classList.remove('bg-main-bg/90', 'backdrop-blur-md', 'border-b', 'border-white/5', 'py-4');
+        navbar.classList.add('bg-transparent', 'py-6');
+      }
+    });
+
+    // 3. 모바일 메뉴 토글
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileCloseBtn = document.getElementById('mobile-close-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('translate-x-full');
+      mobileMenu.classList.add('translate-x-0');
+    });
+
+    const closeMenu = () => {
+      mobileMenu.classList.remove('translate-x-0');
+      mobileMenu.classList.add('translate-x-full');
+    };
+
+    mobileCloseBtn.addEventListener('click', closeMenu);
+    mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+    // 4. 스크롤 페이드인 애니메이션 (Intersection Observer)
+    const observerOptions = {
+      root: null,
+      rootMargin: '-50px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // 한 번만 실행
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // 5. Works 섹션 가로 스크롤 (마우스 드래그 & 휠)
+    const scrollContainer = document.getElementById('works-scroll');
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+
+    scrollContainer.addEventListener('mousedown', (e) => {
+      isDown = true;
+      startX = e.pageX - scrollContainer.offsetLeft;
+      scrollLeft = scrollContainer.scrollLeft;
+    });
+    scrollContainer.addEventListener('mouseleave', () => {
+      isDown = false;
+    });
+    scrollContainer.addEventListener('mouseup', () => {
+      isDown = false;
+    });
+    scrollContainer.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - scrollContainer.offsetLeft;
+      const walk = (x - startX) * 2; // 스크롤 속도
+      scrollContainer.scrollLeft = scrollLeft - walk;
+    });
+    
+    // 마우스 휠로 가로 스크롤
+    scrollContainer.addEventListener('wheel', (e) => {
+      if (e.deltaY !== 0) {
+        e.preventDefault();
+        scrollContainer.scrollLeft += e.deltaY;
+      }
+    }, { passive: false });
+
+    // 6. 히어로 섹션 파티클 캔버스 애니메이션
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const mouse = { x: -1000, y: -1000 };
+
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    };
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.r = Math.random() * 1.5 + 1;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.color = Math.random() > 0.5 ? '#e07a30' : '#c9973a';
+        this.opacity = Math.random() * 0.2 + 0.3;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // 화면 밖으로 나가면 튕기기
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+
+        // 마우스 인터랙션
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 150) {
+          this.x -= dx * 0.02;
+          this.y -= dy * 0.02;
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = this.opacity;
+        ctx.fill();
+      }
+    }
+
+    // 파티클 생성
+    for (let i = 0; i < 25; i++) {
+      particles.push(new Particle());
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+        
+        // 선 연결
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.strokeStyle = particles[i].color;
+            ctx.globalAlpha = (150 - dist) / 150 * 0.2;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      
+      requestAnimationFrame(animate);
+    };
+
+    animate();
+  </script>
+</body>
+</html>
